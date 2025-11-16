@@ -2,9 +2,12 @@ import React, { useState, useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import ProductData from "../ProductData";
+import Course from "./Course";
+import { Link, Links } from "react-router-dom";
 
 export default function Product() {
-  const [products, setProducts] = useState(ProductData);
+
+  const [products , setProducts] = useState(ProductData)
 
   useEffect(() => {
     AOS.init({
@@ -26,32 +29,33 @@ export default function Product() {
       {/* products */}
       <div className="flex flex-wrap justify-center gap-8 sm:gap-16">
         {products.map((prd, index) => (
-          <div
-            key={index}
-            className="flex flex-col gap-4 sm:gap-6 px-6 sm:px-8 py-6 sm:py-10 bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full sm:w-[512px] max-w-full shadow-[0_0_15px_rgba(255,255,255,0.27)] relative"
-            data-aos="fade-up"
-            data-aos-delay={index * 100}
-          >
-            <img
-              src={prd.img}
-              alt={prd.title}
-              className="w-full h-auto max-h-[300px] sm:max-h-[350px] object-contain rounded-md mx-auto"
-            />
-            <h3 className="font-normal text-xl sm:text-2xl md:text-4xl leading-snug sm:leading-loose text-gray-300 text-center sm:text-left">
-              {prd.title}
-            </h3>
-            <p className="font-normal text-sm sm:text-lg md:text-xl leading-snug sm:leading-loose text-gray-300 text-center sm:text-left">
-              {prd.docs}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-around gap-2 sm:gap-0 mt-2">
-              <span className="font-normal text-lg sm:text-2xl md:text-4xl text-gray-300">
-                Price: {prd.price}$
-              </span>
-              <button className="border-2 border-gray-300 rounded-xl p-2 sm:p-3 mt-2 sm:mt-0">
-                <img src="./../image/bag.svg" alt="icon" className="w-6 sm:w-7" />
-              </button>
+          <Link to={`/products/${prd.id}`} key={prd.id}>
+            <div
+              className="flex flex-col gap-4 sm:gap-6 px-6 sm:px-8 py-6 sm:py-10 bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full sm:w-[512px] max-w-full shadow-[0_0_15px_rgba(255,255,255,0.27)] relative"
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+            >
+              <img
+                src={prd.img}
+                alt={prd.title}
+                className="w-full h-auto max-h-[300px] sm:max-h-[350px] object-contain rounded-md mx-auto"
+              />
+              <h3 className="font-normal text-xl sm:text-2xl md:text-4xl leading-snug sm:leading-loose text-gray-300 text-center sm:text-left">
+                {prd.title}
+              </h3>
+              <p className="font-normal text-sm sm:text-lg md:text-xl leading-snug sm:leading-loose text-gray-300 text-center sm:text-left">
+                {prd.docs}
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-around gap-2 sm:gap-0 mt-2">
+                <span className="font-normal text-lg sm:text-2xl md:text-4xl text-gray-300">
+                  Price: {prd.price}$
+                </span>
+                <button className="border-2 border-gray-300 rounded-xl p-2 sm:p-3 mt-2 sm:mt-0">
+                  <img src="./../image/bag.svg" alt="icon" className="w-6 sm:w-7" />
+                </button>
+              </div>
             </div>
-          </div>
+            </Link>
         ))}
       </div>
     </div>

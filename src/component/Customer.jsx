@@ -14,7 +14,7 @@ export default function Customer() {
   }, []);
 
   return (
-    <div className="px-4 sm:px-8">
+    <div className="px-4 sm:px-8 bg-[#1B2316]">
       {/* section title */}
       <div className="text-center mb-16 sm:mb-32 pt-32" data-aos="fade-down">
         <h1 className="font-semibold font-sans leading-snug sm:leading-loose text-gray-300 text-3xl sm:text-6xl">
@@ -24,7 +24,7 @@ export default function Customer() {
       </div>
 
       {/* customer cards */}
-      <div className="flex flex-wrap justify-center gap-8 sm:gap-16">
+      <div className="flex flex-wrap justify-around gap-8 sm:gap-16">
         {customer.map((cust, index) => (
           <div
             key={index}
@@ -54,7 +54,7 @@ export default function Customer() {
               <input
                 type="text"
                 placeholder="Reply.."
-                className="border-2 border-emerald-400 rounded-full px-4 py-2 flex-1 text-sm sm:text-base"
+                className="text-white border-2 border-emerald-400 rounded-full px-4 py-2 flex-1 text-sm sm:text-base"
               />
               <button className="p-2 sm:p-3">
                 <img src="./../image/send.svg" alt="send" className="w-5 sm:w-6" />
