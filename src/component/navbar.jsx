@@ -23,9 +23,9 @@ export default function Navbar() {
 
     setFilteredProducts(results.slice(0, 5));
   };
-
+// sm:px-8 pt-8 pb-64
   return (
-    <div className="w-full flex justify-between items-center h-24 px-4 sm:px-8 pt-8 pb-64 relative">
+    <div className="flex justify-between fixed left-0 right-0 top-0 px-3.5 z-50 h-14 bg-white/5 backdrop-blur-2xl">
       {/* logo */}
       <div className="flex text-white items-center">
         <img src="./../image/logo.png" alt="logo" className="w-10 sm:w-12" />
@@ -126,10 +126,10 @@ export default function Navbar() {
 
       {/* mobile menu (slide-down) */}
       {openMenu && (
-        <div className="absolute top-20 left-0 w-full bg-[#1B2316] text-white flex flex-col items-center gap-6 py-6 md:hidden z-50">
-          {["Home", "Plants Type", "More", "Contact"].map((item, i) => (
+        <div className="absolute top-14 left-0 w-full bg-[#1B2316] rounded-3xl text-white flex flex-col items-center gap-6 py-6 md:hidden z-50">
+          {["Home", "Plants Type", "More", "Contact"].map((item, index) => (
             <Link
-              key={i}
+              key={index}
               to={
                 item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "")}`
               }
