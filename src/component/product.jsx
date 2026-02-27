@@ -2,12 +2,10 @@ import React, { useState, useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import ProductData from "../ProductData";
-import Course from "./Course";
-import { Link, Links } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Product() {
-
-  const [products , setProducts] = useState(ProductData)
+  const [products, setProducts] = useState(ProductData);
 
   useEffect(() => {
     AOS.init({
@@ -17,7 +15,7 @@ export default function Product() {
   }, []);
 
   return (
-    <div className="px-4 sm:px-8">
+    <div className="px-4 sm:px-8 overflow-x-hidden">
       {/* section title */}
       <div className="text-center mb-16 sm:mb-32 pt-32" data-aos="fade-down">
         <h1 className="font-semibold font-sans leading-snug sm:leading-loose text-gray-300 text-3xl sm:text-6xl">
@@ -27,18 +25,18 @@ export default function Product() {
       </div>
 
       {/* products */}
-      <div className="flex flex-wrap justify-center gap-8 sm:gap-16">
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-16">
         {products.map((prd, index) => (
-          <Link to={`/products/${prd.id}`} key={prd.id}>
+          <Link to={`/products/${prd.id}`} key={prd.id} className="w-full sm:w-[512px] max-w-full">
             <div
-              className="flex flex-col gap-4 sm:gap-6 px-6 sm:px-8 py-6 sm:py-10 bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full sm:w-[512px] max-w-full shadow-[0_0_15px_rgba(255,255,255,0.27)] relative"
+              className="flex flex-col gap-4 sm:gap-6 px-6 sm:px-8 py-6 sm:py-10 bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] shadow-[0_0_15px_rgba(255,255,255,0.27)] relative"
               data-aos="fade-up"
               data-aos-delay={index * 100}
             >
               <img
                 src={prd.img}
                 alt={prd.title}
-                className="w-full h-auto max-h-[300px] sm:max-h-[350px] object-contain rounded-md mx-auto"
+                className="w-full max-w-full h-auto max-h-[300px] sm:max-h-[350px] object-contain rounded-md mx-auto"
               />
               <h3 className="font-normal text-xl sm:text-2xl md:text-4xl leading-snug sm:leading-loose text-gray-300 text-center sm:text-left">
                 {prd.title}
@@ -55,7 +53,7 @@ export default function Product() {
                 </button>
               </div>
             </div>
-            </Link>
+          </Link>
         ))}
       </div>
     </div>

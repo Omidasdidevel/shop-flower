@@ -10,7 +10,7 @@ export default function Slider() {
   const prevSlide = () => setIndex((prev) => (prev - 1 + SliderData.length) % SliderData.length);
 
   return (
-    <div className="w-full mt-32 px-4 sm:px-8">
+    <div className="w-full mt-32 px-4 sm:px-8 overflow-x-hidden">
       {/* section title */}
       <div className="text-center mb-16 sm:mb-32" data-aos="fade-down">
         <h1 className="font-semibold font-sans leading-snug sm:leading-loose text-gray-300 text-3xl sm:text-6xl">
@@ -20,7 +20,7 @@ export default function Slider() {
       </div>
 
       {/* slider container */}
-      <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-8 w-full sm:h-[760px] bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[90px] shadow-[0_0_15px_rgba(255,255,255,0.27)] text-white relative px-4 sm:px-12 py-12">
+      <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-4 sm:gap-8 w-full min-h-[500px] sm:min-h-[760px] bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[90px] shadow-[0_0_15px_rgba(255,255,255,0.27)] text-white relative px-4 sm:px-12 py-12 overflow-hidden">
 
         {/* left content */}
         <AnimatePresence mode="wait">
@@ -63,7 +63,7 @@ export default function Slider() {
             <img
               src={SliderData[index].img}
               alt="plant"
-              className="w-full sm:max-w-[860px] h-auto object-contain"
+              className="w-full max-w-full h-auto max-h-full object-contain"
             />
           </motion.div>
         </AnimatePresence>

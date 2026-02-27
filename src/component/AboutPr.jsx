@@ -12,7 +12,7 @@ export default function AboutPr() {
   }, []);
 
   return (
-    <div className="mt-48 px-4 sm:px-8">
+    <div className="mt-48 px-4 sm:px-8 overflow-x-hidden">
       {/* section title */}
       <div className="text-center mb-16 sm:mb-32" data-aos="fade-down">
         <h1 className="font-semibold font-sans leading-snug sm:leading-loose text-gray-300 text-3xl sm:text-6xl">
@@ -25,7 +25,7 @@ export default function AboutPr() {
       <div className="flex flex-col gap-16 sm:gap-[136px]">
         {/* product one */}
         <div
-          className="flex flex-col md:flex-row justify-center items-center bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full max-w-full p-4 md:p-8"
+          className="flex flex-col md:flex-row justify-center items-center bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full p-4 md:p-8"
           data-aos="fade-left"
           data-aos-delay="600"
         >
@@ -33,7 +33,7 @@ export default function AboutPr() {
           <div className="w-full md:w-[48%] flex justify-center mb-4 md:mb-0">
             <img
               src="./../image/product/product2.png"
-              className="w-full max-w-[300px] sm:max-w-[400px] md:max-w-[600px] h-auto object-contain"
+              className="w-full max-w-full h-auto object-contain"
               alt="product1"
             />
           </div>
@@ -61,14 +61,14 @@ export default function AboutPr() {
 
         {/* product two */}
         <div
-          className="flex flex-col md:flex-row-reverse justify-center items-center bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full max-w-full p-4 md:p-8"
+          className="flex flex-col md:flex-row-reverse justify-center items-center bg-white/5 backdrop-blur-2xl rounded-[50px] sm:rounded-[150px] w-full p-4 md:p-8"
           data-aos="fade-right"
         >
           {/* image */}
           <div className="w-full md:w-[48%] flex justify-center mb-4 md:mb-0">
             <img
               src="./../image/product/product5.png"
-              className="w-full max-w-[300px] sm:max-w-[400px] md:max-w-[650px] h-auto object-contain"
+              className="w-full max-w-full h-auto object-contain"
               alt="product2"
             />
           </div>
